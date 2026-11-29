@@ -17,6 +17,16 @@ namespace GuiFramework
 	typedef dl_bool(_fastcall* RemoveItem_t)(GUIListView*, GUIListViewItem*);
 	typedef GUIListViewItem*(_fastcall* GetItemFromIndex_t)(const GUIListView*, dl_int);
 
+	GUISignalDecl& GUIListView::s_signalOnChangeSelectItem = (*(GuiFramework::GUISignalDecl*)(MODULE_ADDR + 0x16185b0));
+
+	typedef DLRF::DLRuntimeClass* (_fastcall* MakeRuntimeClass_t)();
+
+	DLRF::DLRuntimeClass* GUIListView::GetRuntimeClass()
+	{
+		DLRF::DLRuntimeClass* pRc = *(DLRF::DLRuntimeClass**)(MODULE_ADDR + 0x16185d0);
+		return pRc ? pRc : CALL(MakeRuntimeClass_t, 0x5d19e0);
+	}
+
 	GUIListView::GUIListView(TGUISharedString<dl_wchar> label)
 	{
 		CALL(Constructor_t, 0x5ca3b0, this, label);

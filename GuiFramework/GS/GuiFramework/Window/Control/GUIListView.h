@@ -72,6 +72,9 @@ namespace GuiFramework
 		typedef void(_fastcall* OnItemDblClk_t)(GUIListView*, dl_int);
 		typedef void(_fastcall* OnItemClick_t)(GUIListView*, dl_int);
 		typedef void(_fastcall* OnItemRClick_t)(GUIListView*, dl_int);
+
+		static DLRF::DLRuntimeClass* GetRuntimeClass();
+		static GUISignalDecl& s_signalOnChangeSelectItem;
 	protected:
 		DLUT::DLVector<TGUIObjectPtr<GUIListViewItem>> m_items;
 		DLUT::DLVector<Column> m_columns;
