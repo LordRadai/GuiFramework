@@ -8,6 +8,7 @@
 
 #include "System/GUIMsgReceiver.h"
 #include "System/GUIObject.h"
+#include "System/GUIFont.h"
 #include "System/TGUISharedString.inl"
 #include "System/TGUILiteralString.inl"
 #include "System/TGUIRect.inl"
